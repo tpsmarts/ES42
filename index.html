@@ -27,7 +27,7 @@
 'use strict';
 const FIRST_MONTH='2027-01';const sarajevoMonth=()=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Sarajevo',year:'numeric',month:'2-digit'}).formatToParts(new Date());return parts.find(x=>x.type==='year').value+'-'+parts.find(x=>x.type==='month').value};const maxMonth=()=>sarajevoMonth()<FIRST_MONTH?FIRST_MONTH:sarajevoMonth();const clampMonth=m=>!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)||m<FIRST_MONTH?FIRST_MONTH:m>maxMonth()?maxMonth():m;
 const $=id=>document.getElementById(id), KEY='stan-rental-ledger-v1';
-const templates=[['Struja','Struja','Electricity'],['Voda','Voda','Water'],['Grijanje','Grijanje','Heating'],['Održavanje zgrade','Održavanje zgrade','Building maintenance'],['Odvoz smeća','Odvoz smeća','Garbage collection'],['Internet','Internet','Internet'],['Plin','Plin','Gas']];
+const templates=[['Struja','Struja','Electricity'],['Voda','Voda','Water'],['Grijanje','Grijanje','Heating'],['Održavanje zgrade','Održavanje zgrade','Building maintenance'],['Odvoz otpada','Odvoz otpada','Garbage collection'],['Internet','Internet','Internet'],['Plin','Plin','Gas']];
 const cents=(v,negative=false)=>{const n=Number(v);return Number.isFinite(n)?Math.round(Math.max(negative?-999999999:0,Math.min(999999999,n))*100):0};
 const km=v=>(v/100).toLocaleString('bs-BA',{minimumFractionDigits:2,maximumFractionDigits:2})+' KM';
 const val=v=>(v/100).toFixed(2);
